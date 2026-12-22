@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--forest:#12291f;--forest2:#1d3f30;--brass:#b08d57;--stone:#f7f7f5;--line:#e4e2dc;--ink:#1a1c1b}
+html{scroll-behavior:smooth}
+html body{background:var(--stone)!important;color:var(--ink);font-family:Manrope,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+body .font-body,body .font-label,body .font-title,body button,body input,body select,body textarea{font-family:Manrope,system-ui,sans-serif!important}
+body h1,body h2,body .font-headline,body .font-display{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.015em}
+body .bg-primary{background-color:var(--forest)!important}
+body .bg-primary-container{background-color:#fff!important}
+body .bg-secondary{background-color:#5c1a24!important}
+body .border-outline-variant{border-color:var(--line)!important}
+body .text-primary{color:var(--forest)!important}
+body header.sticky,body header{box-shadow:0 1px 0 var(--line)}
+body nav.bg-primary{border-bottom:2px solid var(--brass)}
+body nav a{transition:color .2s}body nav.bg-primary a:hover{color:#e6cc9a!important}
+body main section[id]{padding-top:72px!important;scroll-margin-top:80px}
+body article,body .tj-card{border:1px solid var(--line)!important;border-radius:4px!important;background:#fff;transition:box-shadow .3s,border-color .3s}
+body article:hover,body a.tj-card:hover{border-color:var(--brass)!important;box-shadow:0 18px 40px -24px rgba(18,41,31,.45)}
+body .tj-card img{transition:transform .6s}body a.tj-card:hover img{transform:scale(1.04)}
+body .tj-card{overflow:hidden}
+body .tj-card b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.05rem}
+body .tj-price{color:var(--forest)!important}
+body a.rounded-full,body button.rounded-full,body a.btn{border-radius:2px!important}
+body a.btn,body form button{background:var(--forest)!important;color:#fff!important}
+body a.btn:hover,body form button:hover{background:var(--forest2)!important}
+body :focus-visible{outline:2px solid var(--brass)!important;outline-offset:2px}
+body footer{border-top:3px solid var(--brass)}
+@media(max-width:767px){body main section[id]{padding-top:32px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *{transition:none!important}}
+
+/* Login */
+body.login{background:linear-gradient(rgba(18,41,31,.72),rgba(18,41,31,.88)),url(images/96933ef21b.webp) center/cover fixed!important}
+body.login form{width:min(380px,88vw);padding:40px 34px;border-radius:4px;border-top:3px solid var(--brass);gap:14px;box-shadow:0 30px 70px -30px #000}
+body.login h1{font-size:28px;margin-bottom:10px}
+body.login input,body.login button{padding:14px;border-radius:2px}
+body.login a{color:var(--forest);font-size:14px}
+
+/* Admin */
+body.admin header{background:var(--forest);padding:18px 28px;border-bottom:3px solid var(--brass)}
+body.admin main{max-width:1000px;padding:28px 16px}
+body.admin button,body.admin input,body.admin select,body.admin textarea{border-radius:3px;border-color:var(--line)}
+body.admin button.on{background:var(--forest);color:#fff}
+body.admin form{padding:24px;border:1px solid var(--line);border-radius:4px;gap:12px}
+body.admin .row{border:1px solid var(--line);border-radius:4px;padding:14px}
+body.admin .row img{width:96px;height:72px}
+body.admin [data-del]{color:#8c1d2c}
+body.admin #out{background:transparent!important;color:#fff;border-color:var(--brass)}

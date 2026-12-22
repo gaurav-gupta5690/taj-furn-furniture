@@ -1,64 +1,101 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Admin — TAJ FURN</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f5f2;color:#1b1b1b}
-header{background:#0B4619;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-header a{color:#fff;margin-right:12px}main{max-width:900px;margin:auto;padding:16px}
-button,input,select,textarea{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #bbb;background:#fff}
-button{cursor:pointer}.on,.pri{background:#0B4619;color:#fff;border-color:#0B4619}
-form{display:grid;gap:8px;background:#fff;padding:14px;border-radius:12px;margin:12px 0}
-.row{display:flex;gap:12px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:8px 0}
-.row img{width:80px;height:60px;object-fit:cover;border-radius:6px}.row div{flex:1}#msg{position:sticky;top:0;background:#fff3c4;padding:8px 16px}#msg:empty{display:none}</style><link rel="stylesheet" href="/premium.css">
-</head>
-<body class="admin">
-<header><b>TAJ FURN Admin</b><span><a href="/" target="_blank">Website dekhein</a><button id="out">Logout</button></span></header>
-<div id="msg">Load ho raha hai…</div>
-<main><nav><button data-t="products" class="on">Items</button> <button data-t="categories">Categories</button> <button data-t="banners">Banners</button></nav>
-<form id="form" hidden></form><div id="list"></div></main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{--f:#12291f;--b:#b08d57;--bg:#f5f5f2;--l:#e4e2dc;--m:#6c716e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1a1c1b;font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,.logo{font-family:Fraunces,Georgia,serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--l);border-radius:6px;padding:10px 14px;background:#fff}
+button{cursor:pointer;font-weight:600}.pri{background:var(--f);border-color:var(--f);color:#fff}.red{color:#9b1c2e}button:disabled{opacity:.6}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:230px;background:var(--f);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:22px;padding:0 10px 22px}
+aside button,aside a{display:flex;justify-content:space-between;background:none;border:0;color:#cfd8d3;text-align:left;text-decoration:none;font-weight:600;padding:11px 12px;border-radius:6px}
+aside button.on{background:#ffffff17;color:#fff;box-shadow:inset 3px 0 var(--b)}aside .end{margin-top:auto}
+main{margin-left:230px;padding:32px;max-width:1300px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}h1{font-size:30px}
+.tools{display:flex;gap:10px;margin-bottom:20px}.tools input{flex:1;min-width:0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--l);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.card div{padding:12px 14px;flex:1}.card small{color:var(--m);display:block}.card strong{color:var(--f)}
+.card footer{display:flex;border-top:1px solid var(--l)}.card footer button{flex:1;border:0;border-radius:0}.card footer button+button{border-left:1px solid var(--l)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--m)}
+dialog{border:0;border-radius:10px;padding:0;width:min(520px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px #000a}dialog::backdrop{background:#0b1a1399}
+form{display:grid;gap:14px;padding:24px}label{display:grid;gap:5px;font-weight:600;font-size:13px}label>*{font-size:15px;font-weight:400;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#preview{width:100%;max-height:220px;object-fit:contain;background:var(--bg);border-radius:6px}
+.act{display:flex;justify-content:flex-end;gap:10px}
+#msg{position:fixed;right:20px;bottom:20px;z-index:9;background:var(--f);color:#fff;padding:13px 18px;border-radius:8px;border-left:4px solid var(--b);max-width:min(420px,90vw)}#msg:empty{display:none}
+@media(max-width:760px){aside{inset:auto 0 0 0;width:auto;flex-direction:row;padding:6px;z-index:5;overflow-x:auto}.logo{display:none}aside .end{margin:0}aside button,aside a{gap:6px;white-space:nowrap;font-size:13px}
+main{margin:0;padding:18px 14px 90px}#list{grid-template-columns:1fr 1fr;gap:10px}.tools{flex-direction:column}#msg{bottom:80px}}
+</style></head><body>
+<aside><div class="logo">TAJ FURN</div>
+<button data-t="products">Items <span></span></button><button data-t="categories">Categories <span></span></button><button data-t="banners">Banners <span></span></button>
+<a class="end" href="/" target="_blank">Website dekhein</a><button id="out">Logout</button></aside>
+<main><div class="top"><h1 id="title">Items</h1><button class="pri" id="add" disabled>+ Naya item</button></div>
+<div class="tools"><input id="q" type="search" placeholder="Naam se dhundein" aria-label="Search"><select id="filter" aria-label="Category"></select></div>
+<div id="list"><p class="empty">Load ho raha hai…</p></div></main>
+<dialog id="dlg"><form id="form"></form></dialog>
+<div id="msg" role="status"></div>
 <script>
-let db, tab='products', editing=null, busy=false;
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const src=u=>!u?'':/^https?:/.test(u)?u:'/'+u, say=t=>$('#msg').textContent=t;
-async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.href='/login';throw Error('Login')}
+let db,tab='products',editing=null,busy=false,timer;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const src=u=>!u?'':/^(https?|blob):/.test(u)?u:'/'+u,money=n=>n?'₹'+Number(n).toLocaleString('en-IN'):'Price nahi';
+const names={products:['Items','item'],categories:['Categories','category'],banners:['Banners','banner']};
+function say(t,stay){$('#msg').textContent=t;clearTimeout(timer);if(!stay)timer=setTimeout(()=>$('#msg').textContent='',5000)}
+async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.href='/login';throw Error('Login karein')}
   const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error '+r.status);return j}
-async function load(){try{let d=await api('/api/catalog?fresh=1');if(d.empty)d=await (await fetch('/data/catalog.json')).json();db=d;say('');draw()}catch(e){say(e.message)}}
+async function load(){try{let d=await api('/api/catalog?fresh=1');if(d.empty)d=await(await fetch('/data/catalog.json')).json();db=d;$('#add').disabled=false;draw()}
+  catch(e){say(e.message,true);$('#list').innerHTML='<p class="empty">Data load nahi hua. Page refresh karein.</p>'}}
 async function upload(file){const img=await createImageBitmap(file),k=Math.min(1,1400/Math.max(img.width,img.height));
   const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   const blob=await new Promise(r=>c.toBlob(r,'image/webp',.82));
-  return (await api('/api/upload',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).url}
-async function save(next){await api('/api/catalog',{method:'PUT',body:JSON.stringify(next)});db=next;say('Save ho gaya ✔ Website par 1-2 minute me dikhega.')}
-function draw(){
-  const item=db[tab].find(x=>x.id===editing)||{};
-  const file=`<label>Photo ${item.image?'(badalni ho to hi chunein)':''}<br><input type="file" name="file" accept="image/*" ${item.image?'':'required'}></label>`;
-  const name=`<input name="name" placeholder="Naam" value="${esc(item.name)}" required>`;
-  let fields=file;
-  if(tab==='categories')fields=name+file;
-  if(tab==='products')fields=name+`<select name="cat" required>${db.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===item.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
-    <textarea name="desc" placeholder="Description">${esc(item.desc)}</textarea>
-    <input name="price" type="number" min="0" placeholder="Price ₹" value="${esc(item.price)}">
-    <input name="mrp" type="number" min="0" placeholder="MRP ₹ (optional)" value="${esc(item.mrp)}">`+file;
-  $('#form').hidden=false;
-  $('#form').innerHTML=`<b>${editing?'Edit karein':'Naya add karein'}</b>${fields}<div><button class="pri">Save</button> ${editing?'<button type="button" id="cancel">Cancel</button>':''}</div>`;
-  if(editing)$('#cancel').onclick=()=>{editing=null;draw()};
-  $('#list').innerHTML=db[tab].map(x=>`<div class="row"><img src="${esc(src(x.image))}" alt=""><div><b>${esc(x.name||'Banner')}</b><br><small>${tab==='products'?esc(db.categories.find(c=>c.id===x.cat)?.name)+' · ₹'+esc(x.price):''}</small></div>
-    <button data-edit="${esc(x.id)}">Edit</button><button data-del="${esc(x.id)}">Delete</button></div>`).join('')||'<p>Abhi kuch nahi hai.</p>';
+  return(await api('/api/upload',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).url}
+async function save(next,done){await api('/api/catalog',{method:'PUT',body:JSON.stringify(next)});db=next;draw();say(done+' Website par 1-2 minute me dikhega.')}
+const catName=id=>db.categories.find(c=>c.id===id)?.name||'';
+function draw(){if(!db)return;
+  document.querySelectorAll('[data-t]').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.querySelector('span').textContent=db[b.dataset.t].length});
+  $('#title').textContent=names[tab][0];$('#add').textContent='+ Naya '+names[tab][1];
+  $('.tools').hidden=tab==='banners';$('#filter').hidden=tab!=='products';
+  const f=$('#filter').value;
+  $('#filter').innerHTML='<option value="">Sab categories</option>'+db.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#filter').value=db.categories.some(c=>c.id===f)?f:'';
+  const q=tab==='banners'?'':$('#q').value.toLowerCase(),cf=tab==='products'?$('#filter').value:'';
+  const rows=db[tab].filter(x=>(x.name||'').toLowerCase().includes(q)&&(!cf||x.cat===cf));
+  $('#list').innerHTML=rows.map((x,i)=>`<article class="card"><img src="${esc(src(x.image))}" alt="" loading="lazy"><div>
+    <b>${esc(x.name||'Banner '+(i+1))}</b>${tab==='products'?`<small>${esc(catName(x.cat))}</small><strong>${money(x.price)}</strong>${Number(x.mrp)>Number(x.price)?` <s>${money(x.mrp)}</s>`:''}`:''}
+    ${tab==='categories'?`<small>${db.products.filter(p=>p.cat===x.id).length} items</small>`:''}</div>
+    <footer><button data-edit="${esc(x.id)}">Edit</button><button class="red" data-del="${esc(x.id)}">Delete</button></footer></article>`).join('')
+    ||`<p class="empty">${db[tab].length?'Is search me kuch nahi mila.':'Abhi kuch nahi hai. Upar ke button se add karein.'}</p>`;
 }
-$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;say('Save ho raha hai…');
-  try{const f=new FormData(e.target),next=structuredClone(db),old=next[tab].find(x=>x.id===editing);
-    const item=old||{id:Date.now().toString(36)};
-    for(const [k,v] of f)if(k!=='file')item[k]=v.trim();
+function open_(id){editing=id;const x=db[tab].find(r=>r.id===id)||{},cur=x.cat||$('#filter').value;
+  const name=`<label>Naam<input name="name" value="${esc(x.name)}" required></label>`;
+  const photo=`<label>Photo<input type="file" name="file" accept="image/*" ${x.image?'':'required'}></label><img id="preview" alt="Photo preview" src="${esc(src(x.image))}" ${x.image?'':'hidden'}>`;
+  $('#form').innerHTML=`<h2>${id?'Edit':'Naya'} ${names[tab][1]}</h2>${tab==='banners'?'':name}${tab==='products'?`
+    <label>Category<select name="cat" required>${db.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===cur?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+    <label>Description<textarea name="desc" rows="3">${esc(x.desc)}</textarea></label>
+    <div class="two"><label>Price ₹<input name="price" type="number" min="0" value="${esc(x.price)}"></label><label>MRP ₹ (optional)<input name="mrp" type="number" min="0" value="${esc(x.mrp)}"></label></div>`:''}${photo}
+    <div class="act"><button type="button" id="cancel">Cancel</button><button class="pri" id="save">Save</button></div>`;
+  $('#cancel').onclick=()=>$('#dlg').close();
+  $('[name=file]').onchange=e=>{const f=e.target.files[0];if(f){$('#preview').src=URL.createObjectURL(f);$('#preview').hidden=false}};
+  $('#dlg').showModal()}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('#save').disabled=true;$('#save').textContent='Save ho raha hai…';
+  try{const f=new FormData(e.target),next=structuredClone(db),old=next[tab].find(x=>x.id===editing),item=old||{id:Date.now().toString(36)};
+    for(const[k,v]of f)if(k!=='file')item[k]=v.trim();
     if(f.get('file').size)item.image=await upload(f.get('file'));
-    if(!old)next[tab].push(item);
-    await save(next);editing=null;draw()}
-  catch(err){say(err.message)}busy=false};
-document.onclick=async e=>{const d=e.target.dataset;
-  if(d.t){tab=d.t;editing=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));db&&draw()}
-  if(d.edit){editing=d.edit;draw();scrollTo(0,0)}
-  if(d.del&&!busy){const extra=tab==='categories'?' Is category ke saare items bhi delete honge.':'';
-    if(!confirm('Pakka delete karna hai?'+extra))return;busy=true;
+    if(!old)next[tab].unshift(item);
+    await save(next,'Save ho gaya.');$('#dlg').close()}
+  catch(err){say(err.message,true);$('#save').disabled=false;$('#save').textContent='Save'}busy=false};
+document.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.t){tab=d.t;$('#q').value='';draw()}
+  if(d.edit)open_(d.edit);
+  if(d.del&&!busy){const n=db.products.filter(p=>p.cat===d.del).length;
+    if(!confirm(tab==='categories'?`Category delete karein? Iske ${n} items bhi delete honge.`:'Pakka delete karna hai?'))return;busy=true;
     const next=structuredClone(db);next[tab]=next[tab].filter(x=>x.id!==d.del);
     if(tab==='categories')next.products=next.products.filter(p=>p.cat!==d.del);
-    try{await save(next);editing=null;draw()}catch(err){say(err.message)}busy=false}};
+    try{await save(next,'Delete ho gaya.')}catch(err){say(err.message,true)}busy=false}};
+$('#add').onclick=()=>open_(null);$('#q').oninput=draw;$('#filter').onchange=draw;
 $('#out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.href='/login'};
 load();
 </script></body></html>

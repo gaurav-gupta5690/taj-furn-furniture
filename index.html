@@ -542,49 +542,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Visit Our Shop — Actual Building Photograph -->
       <section id="visit-shop" class="max-w-7xl mx-auto w-full px-page-margin pb-gutter-xl">
-        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg grid grid-cols-12 gap-gutter-lg items-center">
-          <!-- Left: Actual Uploaded Building Photo -->
-          <div class="col-span-4">
-            <figure class="flex flex-col gap-gutter-xs">
-              <img src="images/d25f33355d.webp" alt="Actual TAJ FURN FURNITURE Building and Shop Banner in Nagpur" class="w-full h-auto rounded-md border border-outline-variant">
-              <figcaption class="font-label text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Actual Showroom Building — Kharbi, Nagpur</figcaption>
-            </figure>
-          </div>
-
-          <!-- Center: Showroom Address & Details -->
-          <div class="col-span-5 flex flex-col gap-gutter-sm">
-            <div class="flex items-center gap-gutter-xs text-secondary">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
-              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Visit Our Shop</h2>
-            </div>
-            <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
-              <strong class="text-primary">Showroom :</strong> Plot No. 92, Sharada Nagar, Bahadura Road, Kharbi, Nagpur.
-            </p>
-            <div class="flex flex-col gap-1 pt-1 border-t border-outline-variant">
-              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-                <strong class="text-on-surface">Owner:</strong> Irshad Khan • <strong class="text-on-surface">Open:</strong> Mon – Sun, 10:00 AM – 9:00 PM
-              </p>
-              <p class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">GST: 27ATZPN8304L1ZS</p>
-            </div>
-          </div>
-
-          <!-- Right: Get Directions, Call Now, WhatsApp -->
-          <div class="col-span-3 flex flex-col gap-gutter-sm">
-            <a href="https://maps.app.goo.gl/PWGPXhsUBav6yyE89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
-              <span data-design-text-token="label-lg">Get Directions</span>
-            </a>
-            <a href="tel:+919172338790" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change tabular-nums">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
-              <span data-design-text-token="label-lg">Call +91 9172338790</span>
-            </a>
-            <a href="https://wa.me/919172338790" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-accent text-on-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-              <span data-design-text-token="label-lg">WhatsApp Now</span>
-            </a>
-          </div>
-        </div>
-      </section>
+<style>
+.vs{display:grid;grid-template-columns:4fr 8fr;background:#12291f;color:#fff;border-radius:6px;overflow:hidden}
+.vs figure{margin:0;background:#0b1a13;display:flex;align-items:center}.vs figure img{width:100%;height:100%;object-fit:cover}
+.vs-info{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.vs h2{color:#fff;font-size:38px;line-height:1.15;margin:0}
+.vs-open{align-self:flex-start;border:1px solid #b08d57;border-radius:99px;padding:4px 14px;font-size:14px}
+.vs dl{margin:0;display:grid;grid-template-columns:90px 1fr;border-top:1px solid #ffffff22}
+.vs dt,.vs dd{margin:0;padding:14px 0;border-bottom:1px solid #ffffff22}.vs dt{color:#d9bd8a}
+.vs-act{display:flex;flex-wrap:wrap;gap:12px}
+.vs-act a{padding:13px 24px;border:1px solid #b08d57;border-radius:2px;font-weight:700;color:#fff;transition:background .2s}
+.vs-act a:first-child{background:#b08d57;color:#12291f}.vs-act a:hover{background:#ffffff1a}.vs-act a:first-child:hover{background:#d9bd8a}
+@media(max-width:860px){.vs{grid-template-columns:1fr}.vs-info{padding:28px 20px}.vs h2{font-size:30px}.vs-act a{flex:1 1 100%;text-align:center}}
+</style>
+<div class="vs">
+<figure><img src="images/d25f33355d.webp" alt="TAJ FURN FURNITURE showroom, Kharbi, Nagpur" loading="lazy"></figure>
+<div class="vs-info">
+<span class="vs-open" id="vs-open">Roz 10 AM – 9 PM</span>
+<h2>Visit our shop</h2>
+<dl>
+<dt>Address</dt><dd>Plot No. 92, Sharada Nagar, Bahadura Road, Kharbi, Nagpur</dd>
+<dt>Timing</dt><dd>Monday to Sunday, 10:00 AM – 9:00 PM</dd>
+<dt>Owner</dt><dd>Irshad Khan</dd>
+<dt>GST</dt><dd>27ATZPN8304L1ZS</dd>
+</dl>
+<div class="vs-act">
+<a href="https://maps.app.goo.gl/PWGPXhsUBav6yyE89" target="_blank" rel="noopener">Get directions</a>
+<a href="tel:+919172338790">Call +91 91723 38790</a>
+<a href="https://wa.me/919172338790" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+</div>
+<script>
+(function(){var h=Number(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Kolkata'}).format(new Date()));
+document.getElementById('vs-open').textContent=h>=10&&h<21?'Abhi khula hai · 9 PM tak':'Abhi band hai · 10 AM par khulega'})();
+</script>
+</section>
 
     </main>
 

@@ -40,6 +40,7 @@ main{margin:0;padding:18px 14px 90px}#list{grid-template-columns:1fr 1fr;gap:10p
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ph{border:2px solid var(--l);border-radius:8px;overflow:hidden}.ph:first-child{border-color:var(--b)}
 .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.ph div{display:flex}.ph button{flex:1;border:0;border-radius:0;padding:5px;font-size:12px}
 @media(max-width:760px){#list.categories,#list.banners{grid-template-columns:1fr}}
+.card .av{width:64px;height:64px;aspect-ratio:1;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--f);color:#fff;font-weight:700;margin-bottom:8px}
 </style></head><body>
 <aside><div class="logo">TAJ FURN</div>
 <button data-t="categories">Categories <span></span></button><button data-t="products">Items <span></span></button><button data-t="banners">Banners <span></span></button><button data-t="reviews">Reviews <span></span></button>
@@ -61,8 +62,8 @@ async function load(){try{let d=await api('/api/catalog?fresh=1');if(d.empty)d=a
 {id:'r2',name:'Priya Deshmukh',place:'Sample review',rating:'5',text:'Ordered a custom 3+2 sofa set directly from their workshop. The finish and fabric quality are impressive.'},
 {id:'r3',name:'Amit Wankhede',place:'Sample review',rating:'5',text:'Reasonable direct-from-manufacturer pricing and custom size options for our dining room.'}];$('#add').disabled=false;draw()}
   catch(e){say(e.message,true);$('#list').innerHTML='<p class="empty">Could not load data. Refresh the page.</p>'}}
-async function upload(file){const img=await createImageBitmap(file),k=Math.min(1,1400/Math.max(img.width,img.height));
-  const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+async function upload(file,square){const img=await createImageBitmap(file),m=Math.min(img.width,img.height),k=Math.min(1,1400/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');if(square){c.width=c.height=Math.min(400,m);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,c.width,c.height)}else{c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height)}
   const blob=await new Promise(r=>c.toBlob(r,'image/webp',.82));
   return(await api('/api/upload',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).url}
 async function save(next,done){await api('/api/catalog',{method:'PUT',body:JSON.stringify(next)});db=next;draw();say(done+' It will appear on the website in 1–2 minutes.')}
@@ -80,27 +81,27 @@ function draw(){if(!db)return;
   $('#hint').textContent={reviews:'Customer reviews shown on the homepage. Add only genuine reviews.',products:'Add up to 8 photos per item. The first photo is the cover.',categories:'Categories appear under "Shop by Category" on the homepage.',banners:'Photos in the homepage slider. Wide (16:7) images look best.'}[tab];
   list.innerHTML=rows.map((x,i)=>{const n=x.images?.length||1,items=db.products.filter(p=>p.cat===x.id).length;
     return `<article class="card"><figure ${tab==='reviews'?'hidden':''}><img src="${esc(src(x.image))}" alt="" loading="lazy">${tab==='products'&&n>1?`<span class="count">${n} photos</span>`:''}${tab==='categories'?`<span class="cap"><b>${esc(x.name)}</b>${items} ${items===1?'item':'items'}</span>`:''}</figure><div>
-    <b>${esc(x.name||'Banner '+(i+1))}</b>${tab==='products'?`<small>${esc(catName(x.cat))}</small><strong>${money(x.price)}</strong>${Number(x.mrp)>Number(x.price)?` <s>${money(x.mrp)}</s>`:''}`:''}
+    ${tab==='reviews'?(x.image?`<img class="av" src="${esc(src(x.image))}" alt="">`:`<span class="av">${esc(String(x.name||'?')[0])}</span>`):''}<b>${esc(x.name||'Banner '+(i+1))}</b>${tab==='products'?`<small>${esc(catName(x.cat))}</small><strong>${money(x.price)}</strong>${Number(x.mrp)>Number(x.price)?` <s>${money(x.mrp)}</s>`:''}`:''}
     ${tab==='categories'?`<small>${items} items</small>`:''}${tab==='reviews'?`<small>${'★'.repeat(x.rating)} · ${esc(x.place)}</small><p>${esc(x.text)}</p>`:''}</div><footer>
     ${tab==='categories'?`<button data-show="${esc(x.id)}">View items</button>`:''}${tab==='banners'&&i?`<button data-up="${esc(x.id)}">← Move earlier</button>`:''}
     <button data-edit="${esc(x.id)}">Edit</button><button class="red" data-del="${esc(x.id)}">Delete</button></footer></article>`}).join('')
     ||`<p class="empty">${db[tab].length?'No results for this search.':'Nothing here yet. Use the button above to add one.'}</p>`;
 }
 function thumbs(){$('#photos').innerHTML=photos.map((p,i)=>`<div class="ph"><img src="${esc(src(p.url))}" alt="Photo ${i+1}"><div>
-  ${i?`<button type="button" data-cover="${i}">Cover</button>`:'<button type="button" disabled>★ Cover</button>'}<button type="button" class="red" data-rm="${i}">Remove</button></div></div>`).join('')}
+  ${tab==='reviews'?'':i?`<button type="button" data-cover="${i}">Cover</button>`:'<button type="button" disabled>★ Cover</button>'}<button type="button" class="red" data-rm="${i}">Remove</button></div></div>`).join('')}
 function open_(id){editing=id;const x=db[tab].find(r=>r.id===id)||{},cur=x.cat||$('#filter').value;
   const name=`<label>Naam<input name="name" value="${esc(x.name)}" required></label>`;
   const many=tab==='products';photos=(x.images||(x.image?[x.image]:[])).map(url=>({url}));
-  const photo=`<label>${many?'Photos (you can select several)':'Photo'}<input type="file" name="file" accept="image/*" ${many?'multiple':''}></label><div id="photos"></div>`;
+  const photo=`<label>${many?'Photos (you can select several)':tab==='reviews'?'Profile photo (optional)':'Photo'}<input type="file" name="file" accept="image/*" ${many?'multiple':''}></label><div id="photos"></div>`;
   const review=tab!=='reviews'?'':`<label>Customer's words<textarea name="text" rows="4" required>${esc(x.text)}</textarea></label>
     <div class="two"><label>City or area<input name="place" value="${esc(x.place)}"></label><label>Rating<select name="rating">${[5,4,3,2,1].map(n=>`<option ${n==(x.rating||5)?'selected':''}>${n}</option>`).join('')}</select></label></div>`;
   $('#form').innerHTML=`<h2>${id?'Edit':'Add'} ${names[tab][1]}</h2>${tab==='banners'?'':name}${tab==='products'?`
     <label>Category<select name="cat" required>${db.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===cur?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
     <label>Description<textarea name="desc" rows="3">${esc(x.desc)}</textarea></label>
-    <div class="two"><label>Price ₹<input name="price" type="number" min="0" value="${esc(x.price)}"></label><label>MRP ₹ (optional)<input name="mrp" type="number" min="0" value="${esc(x.mrp)}"></label></div>`:''}${review}${tab==='reviews'?'':photo}
+    <div class="two"><label>Price ₹<input name="price" type="number" min="0" value="${esc(x.price)}"></label><label>MRP ₹ (optional)<input name="mrp" type="number" min="0" value="${esc(x.mrp)}"></label></div>`:''}${review}${photo}
     <div class="act"><button type="button" id="cancel">Cancel</button><button class="pri" id="save">Save</button></div>`;
   $('#cancel').onclick=()=>$('#dlg').close();
-  if(tab!=='reviews'){thumbs();
+  {thumbs();
   $('[name=file]').onchange=e=>{const add=[...e.target.files].map(file=>({file,url:URL.createObjectURL(file)}));
     photos=many?photos.concat(add).slice(0,8):add;e.target.value='';thumbs()}}
   $('#dlg').showModal()}
@@ -108,8 +109,8 @@ $('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('#sa
   try{const f=new FormData(e.target),next=structuredClone(db),old=next[tab].find(x=>x.id===editing),item=old||{id:Date.now().toString(36)};
     for(const[k,v]of f)if(k!=='file')item[k]=v.trim();
     if(tab!=='reviews'&&!photos.length)throw Error('Choose at least one photo');
-    for(let i=0;i<photos.length;i++){const p=photos[i];if(p.file){$('#save').textContent=`Photo ${i+1}/${photos.length} uploading…`;p.url=await upload(p.file);delete p.file}}
-    if(tab!=='reviews')item.image=photos[0].url;if(tab==='products')item.images=photos.map(p=>p.url);
+    for(let i=0;i<photos.length;i++){const p=photos[i];if(p.file){$('#save').textContent=`Photo ${i+1}/${photos.length} uploading…`;p.url=await upload(p.file,tab==='reviews');delete p.file}}
+    item.image=photos[0]?.url||'';if(tab==='products')item.images=photos.map(p=>p.url);
     if(!old)next[tab].unshift(item);
     await save(next,'Saved.');$('#dlg').close()}
   catch(err){say(err.message,true);$('#save').disabled=false;$('#save').textContent='Save'}busy=false};

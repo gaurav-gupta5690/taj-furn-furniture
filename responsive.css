@@ -43,3 +43,13 @@ body .wa-cta h2{color:#fff;font-size:26px;margin:0}.wa-cta p{margin:4px 0 0;colo
  body footer .grid.grid-cols-12>*{grid-column:auto!important}
  body footer .grid.grid-cols-12>*:first-child{grid-column:1/-1!important}
 }
+
+/* Sliding menu + compact mobile hero */
+body nav ul{flex:1 1 260px}
+body nav ul a{display:inline-block;padding:8px 14px}
+@media(max-width:767px){
+ body header{position:static}
+ body #hero-slider>div:first-child,body #hero-img~div.flex{min-height:400px!important}
+ body #hero-img~div.flex{padding:24px 20px 64px!important}
+ body #hero-prev,body #hero-next{top:auto;bottom:12px;translate:none;transform:none}
+}

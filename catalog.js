@@ -77,6 +77,25 @@
     }
   }
 
+  const rv = document.getElementById('reviews');
+  if (rv) {
+    const list = db.reviews || [{id:'r1',name:'Rohit Sharma',place:'Sample review',rating:'5',text:'Excellent quality L-shape sofa and very comfortable cushioning. On-time delivery in Nagpur.'},
+{id:'r2',name:'Priya Deshmukh',place:'Sample review',rating:'5',text:'Ordered a custom 3+2 sofa set directly from their workshop. The finish and fabric quality are impressive.'},
+{id:'r3',name:'Amit Wankhede',place:'Sample review',rating:'5',text:'Reasonable direct-from-manufacturer pricing and custom size options for our dining room.'}];
+    rv.hidden = !list.length;
+    rv.style.display = list.length ? '' : 'none';
+    rv.innerHTML = `<style>.rv-h{text-align:center;font-size:30px;margin:0 0 20px}.rv{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+      .rv figure{margin:0;background:#fff;border:1px solid #e4e2dc;border-top:3px solid #b08d57;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px;scroll-snap-align:start}
+      .rv blockquote{margin:0;flex:1;line-height:1.65}.rv .st{color:#b08d57;letter-spacing:3px;font-size:18px}.rv figcaption{display:flex;gap:12px;align-items:center}
+      .rv i{font-style:normal;width:42px;height:42px;flex:none;border-radius:50%;background:#12291f;color:#fff;display:grid;place-items:center;font-weight:700}.rv small{display:block;color:#6c716e}
+      @media(max-width:1023px){.rv{grid-auto-columns:calc(50% - 8px)}}@media(max-width:600px){.rv{grid-auto-columns:86%}.rv-h{font-size:24px}}</style>
+      <h2 class="rv-h font-headline">What our customers say</h2><div class="rv" tabindex="0">` + list.map(r => {
+      const stars = Math.min(5, Math.max(1, Number(r.rating) || 5));
+      return `<figure><div class="st" role="img" aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div><blockquote>${esc(r.text)}</blockquote>
+        <figcaption><i>${esc(String(r.name).split(/\s+/).map(w => w[0]).slice(0, 2).join(''))}</i><span><b>${esc(r.name)}</b><small>${esc(r.place)}</small></span></figcaption></figure>`;
+    }).join('') + '</div>';
+  }
+
   const banners = db.banners.map(b => b.image).filter(Boolean), hero = document.getElementById('hero-img');
   if (window.heroSlides && hero && banners.length) {
     window.heroSlides.splice(0, window.heroSlides.length, ...banners);

@@ -2,7 +2,7 @@
 
 ## Computer par chalana
 ZIP extract karein, phir index.html par double-click (internet on rahe).
-Admin pages: admin/dashboard.html (local par password nahi maangta).
+Admin sirf live site par chalta hai.
 
 ## Vercel par host karna
 1. github.com par nayi repository banayein aur is folder ki saari files upload karein (index.html root mein ho).
@@ -11,7 +11,7 @@ Admin pages: admin/dashboard.html (local par password nahi maangta).
 4. Variables baad mein badlein to Redeploy karein.
 
 ## Admin login
-https://aapki-site.vercel.app/admin  (browser ID/password maangega)
+https://aapki-site.vercel.app/admin  (login page khulega; Vercel Storage me Public Blob store connect hona zaroori hai)
 
 ## SEO
 1. python set_domain.py https://aapki-site.vercel.app  (phir files dobara GitHub par daalein)
@@ -19,5 +19,4 @@ https://aapki-site.vercel.app/admin  (browser ID/password maangega)
 3. Google Business Profile par dukaan register karein (local search ke liye sabse zaroori).
 
 ## Abhi kya kaam nahi karta
-- Admin ke buttons/forms data save nahi karte; database (jaise Firebase ya Supabase) chahiye.
 - Newsletter form email save nahi karta.

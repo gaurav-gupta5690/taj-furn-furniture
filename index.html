@@ -268,7 +268,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="h-px flex-1 bg-primary"></div>
         </div>
 
-        <div class="grid grid-cols-4 gap-gutter-md items-stretch">
+        <div class="grid grid-cols-4 gap-gutter-md items-stretch" data-products="sofas" data-slide>
           <!-- Product Card 1 -->
           <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
             <div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
@@ -367,7 +367,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="h-px flex-1 bg-primary"></div>
         </div>
 
-        <div class="grid grid-cols-7 gap-gutter-sm items-stretch">
+        <div class="grid grid-cols-7 gap-gutter-sm items-stretch" data-categories>
           <a href="#sofa-collection" class="bg-surface border-2 border-primary rounded-md p-gutter-xs flex flex-col items-center justify-between text-center hover:bg-primary-container transition-colors duration-state-change">
             <img src="images/03cd426dc2.webp" alt="Sofas" class="w-full aspect-[4/3] object-cover rounded">
             <span class="py-1 font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Sofas</span>
@@ -631,7 +631,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#why-choose-us" class="font-body text-body-md text-on-primary/85 hover:text-accent">About Us</a>
           <a href="#special-offers" class="font-body text-body-md text-on-primary/85 hover:text-accent">Offers</a>
           <a href="#visit-shop" class="font-body text-body-md text-on-primary/85 hover:text-accent">Contact Us</a>
-          <a href="admin/dashboard.html" class="font-body text-body-md text-on-primary/85 hover:text-accent">Admin Panel</a>
         </div>
 
         <div class="col-span-2 flex flex-col gap-gutter-xs">
@@ -661,7 +660,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      var slides = ["images/42ff42d906.webp", "images/96933ef21b.webp", "images/15eb8eb21a.webp"];
+      var slides = window.heroSlides = ["images/42ff42d906.webp", "images/96933ef21b.webp", "images/15eb8eb21a.webp"];
       var idx = 0;
       var img = document.getElementById('hero-img');
       var slider = document.getElementById('hero-slider');
@@ -679,4 +678,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script src="catalog.js"></script>
 </body></html>

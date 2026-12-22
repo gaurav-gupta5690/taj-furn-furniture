@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — TAJ FURN</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f5f2;color:#1b1b1b}
+header{background:#0B4619;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header a{color:#fff;margin-right:12px}main{max-width:900px;margin:auto;padding:16px}
+button,input,select,textarea{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #bbb;background:#fff}
+button{cursor:pointer}.on,.pri{background:#0B4619;color:#fff;border-color:#0B4619}
+form{display:grid;gap:8px;background:#fff;padding:14px;border-radius:12px;margin:12px 0}
+.row{display:flex;gap:12px;align-items:center;background:#fff;padding:10px;border-radius:10px;margin:8px 0}
+.row img{width:80px;height:60px;object-fit:cover;border-radius:6px}.row div{flex:1}#msg{position:sticky;top:0;background:#fff3c4;padding:8px 16px}#msg:empty{display:none}</style></head>
+<body>
+<header><b>TAJ FURN Admin</b><span><a href="/" target="_blank">Website dekhein</a><button id="out">Logout</button></span></header>
+<div id="msg">Load ho raha hai…</div>
+<main><nav><button data-t="products" class="on">Items</button> <button data-t="categories">Categories</button> <button data-t="banners">Banners</button></nav>
+<form id="form" hidden></form><div id="list"></div></main>
+<script>
+let db, tab='products', editing=null, busy=false;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const src=u=>!u?'':/^https?:/.test(u)?u:'/'+u, say=t=>$('#msg').textContent=t;
+async function api(url,opt){const r=await fetch(url,opt);if(r.status===401){location.href='/login';throw Error('Login')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Error '+r.status);return j}
+async function load(){try{let d=await api('/api/catalog?fresh=1');if(d.empty)d=await (await fetch('/data/catalog.json')).json();db=d;say('');draw()}catch(e){say(e.message)}}
+async function upload(file){const img=await createImageBitmap(file),k=Math.min(1,1400/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/webp',.82));
+  return (await api('/api/upload',{method:'POST',headers:{'Content-Type':blob.type},body:blob})).url}
+async function save(next){await api('/api/catalog',{method:'PUT',body:JSON.stringify(next)});db=next;say('Save ho gaya ✔ Website par 1-2 minute me dikhega.')}
+function draw(){
+  const item=db[tab].find(x=>x.id===editing)||{};
+  const file=`<label>Photo ${item.image?'(badalni ho to hi chunein)':''}<br><input type="file" name="file" accept="image/*" ${item.image?'':'required'}></label>`;
+  const name=`<input name="name" placeholder="Naam" value="${esc(item.name)}" required>`;
+  let fields=file;
+  if(tab==='categories')fields=name+file;
+  if(tab==='products')fields=name+`<select name="cat" required>${db.categories.map(c=>`<option value="${esc(c.id)}" ${c.id===item.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+    <textarea name="desc" placeholder="Description">${esc(item.desc)}</textarea>
+    <input name="price" type="number" min="0" placeholder="Price ₹" value="${esc(item.price)}">
+    <input name="mrp" type="number" min="0" placeholder="MRP ₹ (optional)" value="${esc(item.mrp)}">`+file;
+  $('#form').hidden=false;
+  $('#form').innerHTML=`<b>${editing?'Edit karein':'Naya add karein'}</b>${fields}<div><button class="pri">Save</button> ${editing?'<button type="button" id="cancel">Cancel</button>':''}</div>`;
+  if(editing)$('#cancel').onclick=()=>{editing=null;draw()};
+  $('#list').innerHTML=db[tab].map(x=>`<div class="row"><img src="${esc(src(x.image))}" alt=""><div><b>${esc(x.name||'Banner')}</b><br><small>${tab==='products'?esc(db.categories.find(c=>c.id===x.cat)?.name)+' · ₹'+esc(x.price):''}</small></div>
+    <button data-edit="${esc(x.id)}">Edit</button><button data-del="${esc(x.id)}">Delete</button></div>`).join('')||'<p>Abhi kuch nahi hai.</p>';
+}
+$('#form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;say('Save ho raha hai…');
+  try{const f=new FormData(e.target),next=structuredClone(db),old=next[tab].find(x=>x.id===editing);
+    const item=old||{id:Date.now().toString(36)};
+    for(const [k,v] of f)if(k!=='file')item[k]=v.trim();
+    if(f.get('file').size)item.image=await upload(f.get('file'));
+    if(!old)next[tab].push(item);
+    await save(next);editing=null;draw()}
+  catch(err){say(err.message)}busy=false};
+document.onclick=async e=>{const d=e.target.dataset;
+  if(d.t){tab=d.t;editing=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));db&&draw()}
+  if(d.edit){editing=d.edit;draw();scrollTo(0,0)}
+  if(d.del&&!busy){const extra=tab==='categories'?' Is category ke saare items bhi delete honge.':'';
+    if(!confirm('Pakka delete karna hai?'+extra))return;busy=true;
+    const next=structuredClone(db);next[tab]=next[tab].filter(x=>x.id!==d.del);
+    if(tab==='categories')next.products=next.products.filter(p=>p.cat!==d.del);
+    try{await save(next);editing=null;draw()}catch(err){say(err.message)}busy=false}};
+$('#out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.href='/login'};
+load();
+</script></body></html>

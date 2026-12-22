@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="h-px flex-1 bg-primary"></div>
         </div>
 
-        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch" data-products="sofas" data-slide>
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
             <div class="relative aspect-[4/3] bg-surface-container-low">
               <img src="images/96933ef21b.webp" alt="L-Shape Fabric Sofa" class="w-full h-full object-cover">
@@ -242,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shop by Category</h2>
           <div class="h-px flex-1 bg-primary"></div>
         </div>
-        <div class="grid grid-cols-3 gap-gutter-xs">
+        <div class="grid grid-cols-3 gap-gutter-xs" data-categories>
           <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
             <img src="images/03cd426dc2.webp" alt="Sofas" class="w-full aspect-[4/3] object-cover rounded-sm">
             <span class="font-label text-label-sm text-on-surface">Sofas</span>
@@ -320,4 +320,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script src="catalog.js"></script>
 </body></html>

@@ -1,0 +1,208 @@
+{
+ "categories": [
+  {
+   "id": "sofas",
+   "name": "Sofas",
+   "image": "images/03cd426dc2.webp"
+  },
+  {
+   "id": "beds-palang",
+   "name": "Beds / Palang",
+   "image": "images/43c52fb8fa.webp"
+  },
+  {
+   "id": "dining-table",
+   "name": "Dining Table",
+   "image": "images/8a87f51762.webp"
+  },
+  {
+   "id": "dressing-table",
+   "name": "Dressing Table",
+   "image": "images/8eeb4877c2.webp"
+  },
+  {
+   "id": "modular-kitchen",
+   "name": "Modular Kitchen",
+   "image": "images/18a9333430.webp"
+  },
+  {
+   "id": "center-table",
+   "name": "Center Table",
+   "image": "images/2bba23051c.webp"
+  }
+ ],
+ "products": [
+  {
+   "id": "sofas-1",
+   "cat": "sofas",
+   "name": "L-Shape Fabric Sofa",
+   "desc": "7-seater emerald green velvet corner sofa with 5-year frame warranty and tufted cushions.",
+   "price": "28500",
+   "mrp": "47500",
+   "image": "images/96933ef21b.webp"
+  },
+  {
+   "id": "sofas-2",
+   "cat": "sofas",
+   "name": "Modern 3+2 Seater Sofa",
+   "desc": "Charcoal grey suede upholstery with solid teakwood legs and 40-density Sleepwell foam.",
+   "price": "24900",
+   "mrp": "38500",
+   "image": "images/03cd426dc2.webp"
+  },
+  {
+   "id": "sofas-3",
+   "cat": "sofas",
+   "name": "Royal Blue Corner Sofa",
+   "desc": "Plush royal blue chenille corner lounger with wide armrests and matching bolster pillows.",
+   "price": "31000",
+   "mrp": "44000",
+   "image": "images/1f12523675.webp"
+  },
+  {
+   "id": "sofas-4",
+   "cat": "sofas",
+   "name": "Luxury 5 Seater Sofa Set",
+   "desc": "Warm beige linen finish with curved wooden trim and stain-resistant washable covers.",
+   "price": "26500",
+   "mrp": "35000",
+   "image": "images/15eb8eb21a.webp"
+  },
+  {
+   "id": "beds-palang-1",
+   "cat": "beds-palang",
+   "name": "King Size Hydraulic Palang",
+   "desc": "6x6 ft solid teakwood frame with cushioned headboard and heavy hydraulic box storage.",
+   "price": "32000",
+   "mrp": "45500",
+   "image": "images/43c52fb8fa.webp"
+  },
+  {
+   "id": "beds-palang-2",
+   "cat": "beds-palang",
+   "name": "Queen Size Box Storage Bed",
+   "desc": "5x6 ft walnut laminate finish with 4-compartment under-bed storage and side drawers.",
+   "price": "24500",
+   "mrp": "32500",
+   "image": "images/43c52fb8fa.webp"
+  },
+  {
+   "id": "beds-palang-3",
+   "cat": "beds-palang",
+   "name": "Royal Sagwan Diwan Palang",
+   "desc": "Traditional hand-carved Nagpur Sagwan wood bed with glossy melamine polish.",
+   "price": "38000",
+   "mrp": "52800",
+   "image": "images/43c52fb8fa.webp"
+  },
+  {
+   "id": "dining-table-1",
+   "cat": "dining-table",
+   "name": "6 Seater Teakwood Dining",
+   "desc": "Seasoned Sagwan wood table with 6 cushioned chairs and scratch-resistant PU polish.",
+   "price": "28500",
+   "mrp": "38000",
+   "image": "images/8a87f51762.webp"
+  },
+  {
+   "id": "dining-table-2",
+   "cat": "dining-table",
+   "name": "4 Seater Compact Dining",
+   "desc": "Space-saving 4-seater dining table with upholstered chairs ideal for modern flats.",
+   "price": "19500",
+   "mrp": "25000",
+   "image": "images/8a87f51762.webp"
+  },
+  {
+   "id": "dining-table-3",
+   "cat": "dining-table",
+   "name": "Marble Top 6 Seater Dining",
+   "desc": "High-gloss Italian marble top paired with solid teakwood base and high-back chairs.",
+   "price": "36500",
+   "mrp": "52000",
+   "image": "images/8a87f51762.webp"
+  },
+  {
+   "id": "dressing-table-1",
+   "cat": "dressing-table",
+   "name": "Sliding Mirror Dressing Unit",
+   "desc": "Full-height Saint-Gobain mirror with hidden behind-mirror racks and 3 drawers.",
+   "price": "14500",
+   "mrp": "19500",
+   "image": "images/8eeb4877c2.webp"
+  },
+  {
+   "id": "dressing-table-2",
+   "cat": "dressing-table",
+   "name": "LED Vanity with Stool",
+   "desc": "Touch LED mirror, glossy white laminate finish, and matching cushioned storage stool.",
+   "price": "16800",
+   "mrp": "21000",
+   "image": "images/8eeb4877c2.webp"
+  },
+  {
+   "id": "dressing-table-3",
+   "cat": "dressing-table",
+   "name": "Teakwood Classic Dressing",
+   "desc": "Rich walnut teakwood finish with bangle rod, lockable drawer, and side display shelves.",
+   "price": "12900",
+   "mrp": "18500",
+   "image": "images/8eeb4877c2.webp"
+  },
+  {
+   "id": "modular-kitchen-1",
+   "cat": "modular-kitchen",
+   "name": "L-Shape Marine Ply Kitchen",
+   "desc": "710-grade waterproof BWR ply, stainless steel SS-304 baskets, and soft-close hinges.",
+   "price": "85000",
+   "mrp": "106000",
+   "image": "images/18a9333430.webp"
+  },
+  {
+   "id": "modular-kitchen-2",
+   "cat": "modular-kitchen",
+   "name": "Parallel High-Gloss Acrylic",
+   "desc": "Two-tone acrylic shutters, tall pantry unit, and tandem box drawers with 10-year warranty.",
+   "price": "115000",
+   "mrp": "153000",
+   "image": "images/18a9333430.webp"
+  },
+  {
+   "id": "modular-kitchen-3",
+   "cat": "modular-kitchen",
+   "name": "Straight Modular Trolley Set",
+   "desc": "Ideal for 1BHK/2BHK kitchens with cutlery, thali, and bottle pull-out trolleys.",
+   "price": "54000",
+   "mrp": "66000",
+   "image": "images/18a9333430.webp"
+  },
+  {
+   "id": "center-table-1",
+   "cat": "center-table",
+   "name": "Toughened Glass Center Table",
+   "desc": "12mm tempered black glass top with solid Sagwan wood legs and lower display shelf.",
+   "price": "7500",
+   "mrp": "10800",
+   "image": "images/2bba23051c.webp"
+  },
+  {
+   "id": "center-table-2",
+   "cat": "center-table",
+   "name": "Coffee Table with 4 Puffy Stools",
+   "desc": "Space-saving walnut table with 4 tuck-under velvet puffy stools for extra guest seating.",
+   "price": "11200",
+   "mrp": "14900",
+   "image": "images/2bba23051c.webp"
+  },
+  {
+   "id": "center-table-3",
+   "cat": "center-table",
+   "name": "Round Marble Nesting Set",
+   "desc": "Twin round marble-finish tops with powder-coated matte gold metal frame.",
+   "price": "9800",
+   "mrp": "12200",
+   "image": "images/2bba23051c.webp"
+  }
+ ],
+ "banners": []
+}

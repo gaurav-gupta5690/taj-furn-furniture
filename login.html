@@ -9,10 +9,10 @@ button{background:#0B4619;color:#fff;border:0;cursor:pointer}p{margin:0;color:#a
 <body class="login"><form id="f"><h1>TAJ FURN — Admin Login</h1>
 <input id="u" placeholder="ID" autocomplete="username" required>
 <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
-<button>Login</button><p id="m"></p><a href="/">← Website par jayein</a></form>
+<button>Login</button><p id="m"></p><a href="/">← Back to website</a></form>
 <script>
 f.onsubmit=async e=>{e.preventDefault();m.textContent='Checking…';
  const r=await fetch('/api/login',{method:'POST',body:JSON.stringify({user:u.value,password:p.value})});
  if(r.ok) return location.href='/admin';
- m.textContent=(await r.json().catch(()=>({}))).error||'Login nahi hua';};
+ m.textContent=(await r.json().catch(()=>({}))).error||'Login failed';};
 </script></body></html>

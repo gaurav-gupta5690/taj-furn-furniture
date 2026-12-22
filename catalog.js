@@ -22,11 +22,11 @@
   const money = n => '₹' + Number(n).toLocaleString('en-IN');
   const product = p => `<a class="tj-card" href="product.html?id=${encodeURIComponent(p.id)}"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
     <div><b>${esc(p.name)}</b><small>${esc(p.desc)}</small>
-    <div class="tj-price" style="padding:0">${p.price ? money(p.price) : 'Price ke liye call karein'} ${Number(p.mrp) > Number(p.price) && p.price ? `<small><s>${money(p.mrp)}</s> ${Math.round((1 - p.price / p.mrp) * 100)}% OFF</small>` : ''}</div></div></a>`;
+    <div class="tj-price" style="padding:0">${p.price ? money(p.price) : 'Call for price'} ${Number(p.mrp) > Number(p.price) && p.price ? `<small><s>${money(p.mrp)}</s> ${Math.round((1 - p.price / p.mrp) * 100)}% OFF</small>` : ''}</div></div></a>`;
   const category = c => `<a class="tj-card" href="category.html?c=${encodeURIComponent(c.id)}"><img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy"><div><b>${esc(c.name)}</b></div></a>`;
 
   function fill(el, cards, slide) {
-    if (!cards.length) { el.innerHTML = '<p>Jald aa raha hai.</p>'; return; }
+    if (!cards.length) { el.innerHTML = '<p>Coming soon.</p>'; return; }
     if (!slide) { el.className = 'tj-grid'; el.innerHTML = cards.join(''); return; }
     const set = Array(Math.ceil(8 / cards.length)).fill(cards.join('')).join('');
     const count = cards.length * Math.ceil(8 / cards.length);
@@ -47,17 +47,17 @@
   const box = document.querySelector('[data-product]');
   if (box) {
     const p = db.products.find(x => x.id === query.get('id'));
-    if (!p) { box.innerHTML = '<p>Ye item ab available nahi hai. <a href="index.html">Home par jayein</a></p>'; }
+    if (!p) { box.innerHTML = '<p>This item is no longer available. <a href="index.html">Go to home</a></p>'; }
     else {
       const imgs = p.images?.length ? p.images : [p.image], many = imgs.length > 1;
       const off = p.price && Number(p.mrp) > Number(p.price) ? Math.round((1 - p.price / p.mrp) * 100) : 0;
       box.innerHTML = `<div class="pd"><div><div class="pd-main"><img id="pd-img" src="${esc(imgs[0])}" alt="${esc(p.name)}">
-        ${many ? '<button class="pd-nav l" data-step="-1" aria-label="Pichhli photo">‹</button><button class="pd-nav r" data-step="1" aria-label="Agli photo">›</button><span id="pd-n"></span>' : ''}</div>
+        ${many ? '<button class="pd-nav l" data-step="-1" aria-label="Previous photo">‹</button><button class="pd-nav r" data-step="1" aria-label="Next photo">›</button><span id="pd-n"></span>' : ''}</div>
         <div class="pd-thumbs">${many ? imgs.map((u, i) => `<button data-go="${i}" aria-label="Photo ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join('') : ''}</div></div>
         <div class="pd-info"><a href="category.html?c=${encodeURIComponent(p.cat)}">${esc(db.categories.find(x => x.id === p.cat)?.name)}</a><h1>${esc(p.name)}</h1>
-        <div class="pd-price">${p.price ? money(p.price) : 'Price ke liye call karein'}${off ? ` <s>${money(p.mrp)}</s> <em>${off}% OFF</em>` : ''}</div><p>${esc(p.desc)}</p>
-        <a class="pd-btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Mujhe ' + p.name + ' ke baare me jaankari chahiye: ' + location.href)}">WhatsApp par puchein</a>
-        <a class="pd-btn alt" href="tel:+919172338790">Call karein</a></div></div>`;
+        <div class="pd-price">${p.price ? money(p.price) : 'Call for price'}${off ? ` <s>${money(p.mrp)}</s> <em>${off}% OFF</em>` : ''}</div><p>${esc(p.desc)}</p>
+        <a class="pd-btn" href="https://wa.me/${WA}?text=${encodeURIComponent('I would like to know more about ' + p.name + ': ' + location.href)}">Ask on WhatsApp</a>
+        <a class="pd-btn alt" href="tel:+919172338790">Call now</a></div></div>`;
       let now = 0;
       const show = i => {
         now = (i + imgs.length) % imgs.length;
@@ -72,7 +72,7 @@
       main.ontouchstart = e => { x = e.touches[0].clientX; };
       main.ontouchend = e => { const d = e.changedTouches[0].clientX - x; if (many && Math.abs(d) > 40) show(now + (d < 0 ? 1 : -1)); };
       const more = db.products.filter(q => q.cat === p.cat && q.id !== p.id).slice(0, 4);
-      if (more.length) box.insertAdjacentHTML('beforeend', `<h2>Aur dekhein</h2><div class="tj-grid">${more.map(product).join('')}</div>`);
+      if (more.length) box.insertAdjacentHTML('beforeend', `<h2>You may also like</h2><div class="tj-grid">${more.map(product).join('')}</div>`);
       document.title = p.name + ' — TAJ FURN FURNITURE';
     }
   }

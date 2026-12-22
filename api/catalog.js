@@ -13,16 +13,16 @@ export async function GET(request) {
     if (!res.ok) throw new Error('read failed');
     return Response.json(await res.json(), { headers });
   } catch (e) {
-    return Response.json({ error: 'Storage connect nahi hai: ' + e.message }, { status: 500 });
+    return Response.json({ error: 'Storage is not connected: ' + e.message }, { status: 500 });
   }
 }
 
 export async function PUT(request) {
-  if (!(await loggedIn(request))) return Response.json({ error: 'Login karein' }, { status: 401 });
+  if (!(await loggedIn(request))) return Response.json({ error: 'Please log in' }, { status: 401 });
   try {
     const data = await request.json();
     if (!Array.isArray(data.categories) || !Array.isArray(data.products) || !Array.isArray(data.banners)) {
-      return Response.json({ error: 'Galat data' }, { status: 400 });
+      return Response.json({ error: 'Invalid data' }, { status: 400 });
     }
     const old = await versions();
     await put(`catalog/${Date.now()}.json`, JSON.stringify(data), { access: 'public', addRandomSuffix: true, contentType: 'application/json' });

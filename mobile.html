@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAJ FURN FURNITURE — Mobile Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B4619',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF3E6',
+        'on-primary-container': '#002106',
+        'secondary': '#6B111C',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDEC',
+        'on-secondary-container': '#400009',
+        'accent': '#FACC15',
+        'on-accent': '#191C18',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C18',
+        'surface-container-low': '#FBFDF6',
+        'surface-container': '#EFF2EA',
+        'surface-container-high': '#E1E3DC',
+        'on-surface-variant': '#41493F',
+        'outline': '#71796F',
+        'outline-variant': '#C1C9BC',
+        'success': '#195123',
+        'on-success': '#FFFFFF',
+        'warning': '#907400',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<meta name="description" content="TAJ FURN FURNITURE Nagpur: sofa, bed, dining table and custom furniture direct from the manufacturer.">
+<link rel="canonical" href="https://YOUR-DOMAIN.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TAJ FURN FURNITURE — Mobile Storefront">
+<meta property="og:description" content="TAJ FURN FURNITURE Nagpur: sofa, bed, dining table and custom furniture direct from the manufacturer.">
+<meta property="og:url" content="https://YOUR-DOMAIN.vercel.app/">
+<meta property="og:image" content="https://YOUR-DOMAIN.vercel.app/images/96933ef21b.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FurnitureStore", "name": "TAJ FURN FURNITURE", "url": "https://YOUR-DOMAIN.vercel.app/", "telephone": "+919172338790", "address": {"@type": "PostalAddress", "streetAddress": "Plot No. 92, Sharada Nagar, Bahadura Road, Kharbi", "addressLocality": "Nagpur", "addressRegion": "Maharashtra", "addressCountry": "IN"}, "openingHours": "Mo-Su 10:00-21:00", "hasMap": "https://maps.app.goo.gl/PWGPXhsUBav6yyE89"}</script>
+</head>
+<body class="bg-surface text-on-surface font-body">
+<nav aria-label="Categories" style="display:flex;overflow-x:auto;background:#0B4619;color:#fff"><a href="sofas.html" style="white-space:nowrap;padding:8px 12px">Sofas</a><a href="beds-palang.html" style="white-space:nowrap;padding:8px 12px">Beds</a><a href="dining-table.html" style="white-space:nowrap;padding:8px 12px">Dining</a><a href="dressing-table.html" style="white-space:nowrap;padding:8px 12px">Dressing</a><a href="center-table.html" style="white-space:nowrap;padding:8px 12px">Center Table</a><a href="modular-kitchen.html" style="white-space:nowrap;padding:8px 12px">Kitchen</a><a href="offers.html" style="white-space:nowrap;padding:8px 12px">Offers</a><a href="about-us.html" style="white-space:nowrap;padding:8px 12px">About</a><a href="contact-us.html" style="white-space:nowrap;padding:8px 12px">Contact</a></nav>
+  <div class="min-h-[884px] flex flex-col pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-40">
+      <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <button id="menu-open" type="button" aria-label="Open navigation menu" class="w-9 h-9 rounded-md flex items-center justify-center text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#top" class="flex items-center gap-gutter-xs">
+          <div class="w-8 h-8 rounded bg-primary-container border border-primary flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chair</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-secondary leading-none" data-design-text-token="title-md">TAJ FURN FURNITURE</span>
+            <span class="font-body text-label-sm text-primary leading-tight" data-design-text-token="label-sm">Manufacturing Works</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1">
+          <a href="#mobile-search" aria-label="Search furniture" class="w-9 h-9 rounded-md flex items-center justify-center text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </a>
+          <a href="tel:+919172338790" aria-label="Call +91 9172338790" class="w-9 h-9 rounded-md flex items-center justify-center text-primary hover:bg-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" hidden class="bg-primary text-on-primary px-gutter-md py-gutter-md border-t border-on-primary/20">
+        <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-gutter-xs">
+          <a href="#top" class="px-3 py-2 rounded bg-accent text-on-accent font-label text-label-sm">Home</a>
+          <a href="#mobile-sofas" class="px-3 py-2 rounded hover:bg-success font-label text-label-sm">Sofas</a>
+          <a href="#mobile-categories" class="px-3 py-2 rounded hover:bg-success font-label text-label-sm">Beds / Palang</a>
+          <a href="#mobile-categories" class="px-3 py-2 rounded hover:bg-success font-label text-label-sm">Dining Table</a>
+          <a href="#mobile-categories" class="px-3 py-2 rounded hover:bg-success font-label text-label-sm">Modular Kitchen</a>
+          <a href="#mobile-visit" class="px-3 py-2 rounded hover:bg-success font-label text-label-sm">Visit Our Shop</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Mobile Hero -->
+      <section class="relative bg-surface-container-low overflow-hidden">
+        <div class="relative h-64 w-full">
+          <img src="images/42ff42d906.webp" alt="TAJ FURN FURNITURE Showroom Sofa" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/65 to-transparent"></div>
+          <div class="absolute top-3 right-3 w-20 h-20 rounded-full bg-secondary text-on-secondary border-2 border-accent flex flex-col items-center justify-center text-center">
+            <span class="font-label text-label-sm leading-none">UP TO</span>
+            <span class="font-headline text-title-lg text-accent leading-none tabular-nums">40%</span>
+            <span class="font-label text-label-sm leading-none">OFF</span>
+          </div>
+          <div class="absolute bottom-3 inset-x-gutter-md flex flex-col items-center text-center gap-1">
+            <h1 class="font-display text-display-lg-mobile text-secondary leading-tight" data-design-text-token="display-lg-mobile">TAJ FURN FURNITURE</h1>
+            <span class="px-3 py-0.5 rounded bg-secondary text-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Direct from Manufacturer</span>
+            <a href="#mobile-sofas" class="mt-1 inline-flex items-center gap-1 px-5 py-1.5 rounded-full bg-accent text-on-accent font-label text-label-sm">
+              <span data-design-text-token="label-sm">Shop Now</span>
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile USP Strip -->
+      <section class="mx-gutter-md bg-primary-container border border-outline-variant rounded-md p-gutter-sm grid grid-cols-2 gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">factory</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Own Manufacturing</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">sell</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Up to 40% Off</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">5 Years Warranty</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">local_shipping</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Free Delivery Nagpur</span>
+        </div>
+      </section>
+
+      <!-- Mobile Sofa Collection (2 cards per row) -->
+      <section id="mobile-sofas" class="px-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="h-px flex-1 bg-primary"></div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Our Sofa Collection</h2>
+          <div class="h-px flex-1 bg-primary"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <article class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-surface-container-low">
+              <img src="images/96933ef21b.webp" alt="L-Shape Fabric Sofa" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm tabular-nums">40% OFF</span>
+            </div>
+            <div class="p-gutter-xs flex flex-col gap-1">
+              <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">L-Shape Fabric Sofa</h3>
+              <div class="flex flex-col tabular-nums">
+                <span class="font-title text-title-md text-secondary"><span class="font-sans">₹</span>29,999 INR</span>
+                <span class="font-body text-label-sm text-outline">MRP: <span class="line-through"><span class="font-sans">₹</span>49,999 INR</span></span>
+              </div>
+              <a href="product-details.html" class="w-full text-center py-1 rounded-full border border-primary text-primary font-label text-label-sm">View Details</a>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div class="relative aspect-[4/3] bg-surface-container-low">
+              <img src="images/03cd426dc2.webp" alt="3+2 Seater Sofa Set" class="w-full h-full object-cover">
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-sm bg-secondary text-on-secondary font-label text-label-sm tabular-nums">30% OFF</span>
+            </div>
+            <div class="p-gutter-xs flex flex-col gap-1">
+              <h3 class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">3+2 Seater Sofa Set</h3>
+              <div class="flex flex-col tabular-nums">
+                <span class="font-title text-title-md text-secondary"><span class="font-sans">₹</span>27,999 INR</span>
+                <span class="font-body text-label-sm text-outline">MRP: <span class="line-through"><span class="font-sans">₹</span>39,999 INR</span></span>
+              </div>
+              <a href="product-details.html" class="w-full text-center py-1 rounded-full border border-primary text-primary font-label text-label-sm">View Details</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Mobile Shop by Category -->
+      <section id="mobile-categories" class="px-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="h-px flex-1 bg-primary"></div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shop by Category</h2>
+          <div class="h-px flex-1 bg-primary"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/03cd426dc2.webp" alt="Sofas" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Sofas</span>
+          </a>
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/43c52fb8fa.webp" alt="Beds" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Beds</span>
+          </a>
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/8a87f51762.webp" alt="Dining" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Dining</span>
+          </a>
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/8eeb4877c2.webp" alt="Dressing" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Dressing</span>
+          </a>
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/18a9333430.webp" alt="Kitchen" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Kitchen</span>
+          </a>
+          <a href="#mobile-sofas" class="bg-surface border border-outline-variant rounded p-1.5 flex flex-col items-center text-center gap-1">
+            <img src="images/2bba23051c.webp" alt="Center Table" class="w-full aspect-[4/3] object-cover rounded-sm">
+            <span class="font-label text-label-sm text-on-surface">Center Table</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Mobile Special Offer -->
+      <section class="px-gutter-md">
+        <div class="rounded-md bg-primary text-on-primary p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-baseline justify-between">
+            <span class="font-headline text-title-lg text-on-primary">Special Offer</span>
+            <span class="font-headline text-headline-lg text-accent tabular-nums">Up to 40% OFF</span>
+          </div>
+          <p class="font-body text-label-sm text-on-primary/90">Direct from Manufacturer • Custom Size &amp; Design</p>
+        </div>
+      </section>
+
+      <!-- Mobile Visit Our Shop -->
+      <section id="mobile-visit" class="px-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Visit Our Shop</h2>
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-sm">
+          <img src="images/d25f33355d.webp" alt="TAJ FURN FURNITURE Showroom Building" class="w-full h-auto rounded">
+          <p class="font-body text-body-md text-on-surface"><strong class="text-primary">Showroom 2:</strong> Plot No. 92, Sharada Nagar, Bahadura Road, Kharbi, Nagpur.</p>
+          <p class="font-body text-body-md text-on-surface"><strong class="text-primary">Showroom 1:</strong> Plot No. 29, Rathod Lane Ke Samne, Gorewada Ring Road, Mankapur, Nagpur.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Mobile Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 bg-surface border-t border-outline-variant p-gutter-xs grid grid-cols-2 gap-gutter-xs z-40">
+      <a href="tel:+919172338790" class="inline-flex items-center justify-center gap-1 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm tabular-nums">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span>Call / WhatsApp</span>
+      </a>
+      <a href="https://maps.app.goo.gl/PWGPXhsUBav6yyE89" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 py-2 rounded-md bg-secondary text-on-secondary font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+        <span>Get Direction</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-open');
+      var drawer = document.getElementById('mobile-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          drawer.hidden = !drawer.hidden;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

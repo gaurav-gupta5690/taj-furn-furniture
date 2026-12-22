@@ -1,3 +1,15 @@
+// Search ko green menu se hata kar header me rakhta hai
+(() => {
+  const label = document.querySelector('header nav input[type=search]')?.closest('label');
+  const actions = document.querySelector('header a[href^="tel:"]')?.parentElement;
+  if (!label || !actions) return;
+  label.className = 'tj-search relative flex items-center';
+  actions.classList.add('tj-actions');
+  actions.prepend(label);
+  label.closest('header').classList.add('tj-has-search');
+  actions.querySelectorAll(':scope > a').forEach(a => a.setAttribute('aria-label', a.textContent.includes('Visit') ? 'Visit our shop' : 'Call us'));
+})();
+
 // Upar ka menu dheere slide hota hai (touch / hover par rukta hai)
 (() => {
   const ul = document.querySelector('nav ul');

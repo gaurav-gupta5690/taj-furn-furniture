@@ -64,3 +64,6 @@ body header.tj-has-search .lg\:flex{display:none!important}
  body header .tj-actions>a{display:inline-flex!important;width:40px;height:40px;flex:none;padding:0!important;justify-content:center;align-items:center}
  body header .tj-actions>a>span:not(.material-symbols-outlined){display:none}
 }
+
+/* arrow aur 40% badge overlap na ho */
+@media(min-width:768px){body #hero-img~div.inset-0.flex{padding-right:88px!important}}

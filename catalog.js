@@ -43,14 +43,14 @@
   catch { try { db = await get('data/catalog.json'); } catch { return; } } // local file: purana page hi rahega
 
   const style = document.createElement('style');
-  style.textContent = `.tj-wrap{overflow:hidden;width:100%}.tj-track{display:flex;width:max-content;animation:tj linear infinite}
-  .tj-wrap:hover .tj-track,.tj-wrap:active .tj-track,.tj-wrap:focus-within .tj-track{animation-play-state:paused}@keyframes tj{to{transform:translateX(-50%)}}
+  style.textContent = `.tj-wrap{display:flex;overflow-x:auto;width:100%;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+  .tj-wrap::-webkit-scrollbar{display:none}.tj-wrap>div{display:flex;flex:none}.tj-wrap img{-webkit-user-drag:none;user-select:none}
   .tj-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))!important;gap:16px}
   .tj-card{display:flex;flex-direction:column;width:260px;margin-right:16px;background:#fff;border:1px solid #ccc8bd;border-radius:10px;overflow:hidden;color:#1b1b1b}
   .tj-grid .tj-card{width:auto;margin:0}.tj-card img{width:100%;aspect-ratio:4/3;object-fit:cover}.tj-card div{padding:12px}.tj-card b{display:block}
   .tj-card small{color:#666}.tj-price{color:#6b1020;font-weight:700;margin-top:6px}
   @media(max-width:767px){.tj-card{width:170px;margin-right:10px}.tj-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px}}
-  @media(prefers-reduced-motion:reduce){.tj-wrap{overflow-x:auto}.tj-track{animation:none}.tj-copy{display:none}}
+  @media(prefers-reduced-motion:reduce){.tj-copy{display:none!important}}
   #hero-img{transition:opacity .5s}`;
   document.head.append(style);
 
@@ -63,10 +63,45 @@
   function fill(el, cards, slide) {
     if (!cards.length) { el.innerHTML = '<p>Coming soon.</p>'; return; }
     if (!slide) { el.className = 'tj-grid'; el.innerHTML = cards.join(''); return; }
-    const set = Array(Math.ceil(8 / cards.length)).fill(cards.join('')).join('');
-    const count = cards.length * Math.ceil(8 / cards.length);
+    const set = Array(Math.ceil(10 / cards.length)).fill(cards.join('')).join('');
     el.className = 'tj-wrap';
-    el.innerHTML = `<div class="tj-track" style="animation-duration:${count * 5}s"><div style="display:flex">${set}</div><div class="tj-copy" style="display:flex" inert aria-hidden="true">${set}</div></div>`;
+    el.innerHTML = `<div>${set}</div><div class="tj-copy" aria-hidden="true">${set}</div>`;
+    el.querySelectorAll('.tj-copy a').forEach(link => { link.tabIndex = -1; });
+    autoScroll(el);
+  }
+
+  // Row apne aap chalti hai; touch swipe aur mouse drag bhi kaam karta hai
+  function autoScroll(el) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pos = 0, last = 0, hold = 0, over = false, touching = false, drag = null, moved = false;
+    const wait = () => { hold = performance.now() + 2000; };
+    el.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(e => el.addEventListener(e, () => { touching = false; wait(); }, { passive: true }));
+    el.addEventListener('wheel', wait, { passive: true });
+    el.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; });
+    el.addEventListener('pointerleave', () => { over = false; });
+    el.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, left: el.scrollLeft }; });
+    addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) > 5) moved = true;
+      el.scrollLeft = drag.left - (e.clientX - drag.x);
+    });
+    addEventListener('pointerup', () => { if (drag) wait(); drag = null; });
+    el.addEventListener('click', e => { if (moved) e.preventDefault(); moved = false; }, true);
+    el.addEventListener('dragstart', e => e.preventDefault());
+    const step = t => {
+      const dt = Math.min(t - last, 50); last = t;
+      const width = el.lastElementChild.offsetLeft - el.firstElementChild.offsetLeft;
+      const busy = touching || drag || over || t < hold || el.contains(document.activeElement);
+      if (busy) pos = el.scrollLeft; else pos += dt * 0.04; // 40px per second
+      // dono taraf endless scroll
+      const shift = width <= 0 ? 0 : pos >= width ? -width : pos < 1 && !el.contains(document.activeElement) ? width : 0;
+      pos += shift;
+      if (shift && drag) drag.left += shift;
+      if (!busy || (shift && !touching)) el.scrollLeft = pos;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   const query = new URLSearchParams(location.search);

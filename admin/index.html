@@ -43,7 +43,8 @@ form{display:grid;gap:14px;padding:22px}label{display:grid;gap:5px;font-weight:6
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ph{border:2px solid var(--l);border-radius:12px;overflow:hidden}.ph:first-child{border-color:var(--p)}
 .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.ph div{display:flex}.ph button{flex:1;border:0;border-radius:0;padding:5px;font-size:12px}
 #msg{position:fixed;right:14px;bottom:14px;z-index:9;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;max-width:min(400px,75vw)}#msg:empty{display:none}
-.bar,#shade{display:none}
+.bar,#shade,#close{display:none}
+.logo{display:flex;align-items:center;justify-content:space-between;gap:8px}
 @media(max-width:760px){
 .bar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--l);padding:8px 12px;font-weight:800;font-size:16px}
 .bar button{display:grid;place-items:center;width:44px;height:44px;padding:0}
@@ -52,6 +53,7 @@ aside{width:min(280px,82vw);z-index:8;translate:-100% 0;visibility:hidden;transi
 #shade{display:block;position:fixed;inset:0;z-index:7;background:#171a2b80;border:0;border-radius:0;opacity:0;visibility:hidden;transition:.25s}
 .menu #shade{opacity:1;visibility:visible}.menu{overflow:hidden}
 aside button,aside a{font-size:15px;padding:13px 12px}
+aside #close{display:grid;place-items:center;width:40px;height:40px;padding:0;background:var(--bg);color:var(--ink);font-size:18px}
 main{margin:0;padding:16px 14px 90px}h1{font-size:22px}
 .top #add{position:fixed;right:16px;bottom:16px;z-index:3;border-radius:99px;padding:14px 20px;box-shadow:0 12px 28px -8px var(--p)}
 .hero div{display:grid;grid-template-columns:1fr}
@@ -66,7 +68,7 @@ input[type=file]::file-selector-button{font:600 13px inherit;border:0;border-rad
 </style></head><body>
 <header class="bar"><button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>TAJ FURN Admin</header>
 <button id="shade" aria-label="Close menu"></button>
-<aside id="side"><div class="logo"><i>TAJ</i> FURN Admin</div>
+<aside id="side"><div class="logo"><span><i>TAJ</i> FURN Admin</span><button id="close" aria-label="Close menu">✕</button></div>
 <button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button>
 <button data-t="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Category</span><em></em></button>
 <button data-t="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M3 11h18v6H3zM5 17v3M19 17v3"/></svg><span>Items</span><em></em></button>

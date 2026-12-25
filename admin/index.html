@@ -43,11 +43,30 @@ form{display:grid;gap:14px;padding:22px}label{display:grid;gap:5px;font-weight:6
 #photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.ph{border:2px solid var(--l);border-radius:12px;overflow:hidden}.ph:first-child{border-color:var(--p)}
 .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.ph div{display:flex}.ph button{flex:1;border:0;border-radius:0;padding:5px;font-size:12px}
 #msg{position:fixed;right:14px;bottom:14px;z-index:9;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;max-width:min(400px,75vw)}#msg:empty{display:none}
-@media(max-width:760px){:root{--w:74px}aside{padding:12px 6px}.logo{padding:0 0 12px;text-align:center;font-size:15px}.logo span{display:none}
-aside button,aside a{flex-direction:column;gap:3px;padding:9px 2px;font-size:10px;text-align:center}aside em{display:none}
-main{padding:16px 10px 80px}h1{font-size:21px}.two{grid-template-columns:1fr}}
+.bar,#shade{display:none}
+@media(max-width:760px){
+.bar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--l);padding:8px 12px;font-weight:800;font-size:16px}
+.bar button{display:grid;place-items:center;width:44px;height:44px;padding:0}
+aside{width:min(280px,82vw);z-index:8;translate:-100% 0;visibility:hidden;transition:translate .25s,visibility .25s}
+.menu aside{translate:0;visibility:visible;box-shadow:20px 0 50px -20px #0006}
+#shade{display:block;position:fixed;inset:0;z-index:7;background:#171a2b80;border:0;border-radius:0;opacity:0;visibility:hidden;transition:.25s}
+.menu #shade{opacity:1;visibility:visible}.menu{overflow:hidden}
+aside button,aside a{font-size:15px;padding:13px 12px}
+main{margin:0;padding:16px 14px 90px}h1{font-size:22px}
+.top #add{position:fixed;right:16px;bottom:16px;z-index:3;border-radius:99px;padding:14px 20px;box-shadow:0 12px 28px -8px var(--p)}
+.hero div{display:grid;grid-template-columns:1fr}
+.categories .card{grid-template-columns:96px minmax(0,1fr);align-items:center}.categories figure img{aspect-ratio:1}
+#list.products,#list.categories{gap:10px}
+dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.act{position:sticky;bottom:0;background:#fff;margin:0 -22px -22px;padding:12px 22px;border-top:1px solid var(--l)}.act button{flex:1}
+input[type=file]{border:2px dashed #c9c5f5;background:var(--soft);padding:14px}
+input[type=file]::file-selector-button{font:600 13px inherit;border:0;border-radius:8px;background:var(--p);color:#fff;padding:8px 12px;margin-right:10px}
 </style></head><body>
-<aside><div class="logo"><i>TF</i><span> Admin</span></div>
+<header class="bar"><button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>TAJ FURN Admin</header>
+<button id="shade" aria-label="Close menu"></button>
+<aside id="side"><div class="logo"><i>TAJ</i> FURN Admin</div>
 <button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button>
 <button data-t="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Category</span><em></em></button>
 <button data-t="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M3 11h18v6H3zM5 17v3M19 17v3"/></svg><span>Items</span><em></em></button>
@@ -144,6 +163,9 @@ document.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const
     const next=structuredClone(db);next[tab]=next[tab].filter(x=>x.id!==d.del);
     if(tab==='categories')next.products=next.products.filter(p=>p.cat!==d.del);
     try{await save(next,'Deleted.')}catch(err){say(err.message,true)}busy=false}};
+function menu(open){document.body.classList.toggle('menu',open);$('#burger').setAttribute('aria-expanded',open)}
+$('#burger').onclick=()=>menu(true);$('#shade').onclick=()=>menu(false);$('#side').addEventListener('click',e=>{if(e.target.closest('button,a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 $('#add').onclick=()=>open_(null);$('#q').oninput=draw;$('#filter').onchange=draw;
 $('#out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.href='/login'};
 load();
